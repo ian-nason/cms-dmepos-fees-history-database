@@ -1,7 +1,14 @@
+== Revision 8ac0767ab7e47b517d1a85e803f4896aa25f12f7 (storage v1.0.0) — anonymous checks with BOTH released clients ==
+python duckdb 1.5.5 (released client pin)
 anonymous ranged GET: 206 100 magic: b'DUCK'
-remote substantive tables: 394 rows: 14123533
+remote substantive tables: (394, 14123533)
 remote fees_long: 12713617
 remote grid total: 1408459
 remote sources all pinned: (125, 125)
-spot: [('2025', 'E0601', 'TX', '000049.57')]
-EXPECT: tables 394 rows 14123533 fees_long 12713617 grid 1408459 sources (125,125)
+EXPECT: 394 / 14123533 / 12713617 / 1408459 / (125,125)
+[1] 0
+  fees_long
+1  12713617
+  tables total_rows
+1    394   14123533
+(last two blocks above: R duckdb 1.5.5 via env -i Rscript, remote httpfs ATTACH at the pinned revision)

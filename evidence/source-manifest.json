@@ -1258,10 +1258,10 @@
     }
   ],
   "build_metadata": {
-    "git_commit": null,
-    "command": "python build_database.py download && grid && text && review && reconcile && finalize (workdir /home/inason/datapond-scratch/run-20261221-fable/dme-fees)",
+    "git_commit": "0ecb0049db932b8b97bdfc29c80d902de51809e2",
+    "command": "python build_database.py download && grid && text && review && reconcile && finalize && compat (STORAGE_VERSION v1.0.0 re-serialization for released duckdb-1.5.x clients; workdir /home/inason/datapond-scratch/run-20261221-fable/dme-fees)",
     "environment": "python 3.12.3, duckdb 2.0.1, Linux x86_64",
-    "built_at": "2026-12-21T05:18:04Z"
+    "built_at": "2026-12-21T19:57:17Z"
   },
   "coverage": {
     "grid": {

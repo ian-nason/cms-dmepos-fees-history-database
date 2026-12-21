@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 (2026-12-21)
+
+Database re-serialized with DuckDB storage version v1.0.0 so that readers on
+duckdb 1.5.x (including the released R client) can open it. Content unchanged:
+394 tables / 14,123,533 rows; only file size and hash differ. Supersedes the
+first published revision.
+
 ## 1.0.0 (2026-12-21)
 
 First public release: completion of the 2026-11-29 staged-but-never-published

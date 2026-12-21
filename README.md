@@ -53,6 +53,13 @@ export LIBARCHIVE=/path/to/libarchive.so.13   # legacy ZIP compression in 1998-2
 .venv/bin/python build_database.py finalize --workdir WORK
 ```
 
+Then run `build_database.py compat --workdir WORK`: it re-serializes the
+database with DuckDB `STORAGE_VERSION 'v1.0.0'`. **The released datapond
+clients pin duckdb 1.5.x (R client duckdb 1.5.5), which cannot open files
+written in the duckdb >= 2.x default storage format** - until the released
+clients ship duckdb >= 2.0, every published database must use storage v1.0.0
+(or be built with python duckdb < 2.1 pinned).
+
 Any archive whose bytes differ from the pinned lock aborts the build loudly
 (source drift is reported, never papered over). The grid and long-record
 parsers are ports of the preserved 2026-11-29 staging builders; every

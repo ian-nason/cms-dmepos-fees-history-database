@@ -780,17 +780,51 @@ def stage_reconcile(work: Path):
     print(json.dumps(report["deltas"], indent=1), flush=True)
 
 
+def stage_compat(work: Path):
+    """Re-serialize the database with STORAGE_VERSION v1.0.0.
+
+    The released datapond clients pin duckdb 1.5.x (R duckdb 1.5.5); a file
+    written by duckdb >= 2.x in its default storage format cannot be opened by
+    them. Until the released clients ship duckdb >= 2.0, every published
+    database must use storage v1.0.0. Views (fees_long) are carried by
+    COPY FROM DATABASE and re-verified here.
+    """
+    db = work / "db" / DB_NAME
+    tmp = work / "db" / ("compat-" + DB_NAME)
+    if tmp.exists(): tmp.unlink()
+    c = duckdb.connect(config={"threads": "2", "memory_limit": "2GiB",
+                               "temp_directory": str(work / "db" / "spill")})
+    c.execute(f"attach '{db}' as src (read_only)")
+    c.execute(f"attach '{tmp}' as compat (STORAGE_VERSION 'v1.0.0')")
+    c.execute("copy from database src to compat")
+    c.execute("checkpoint compat")
+    assert c.execute("select count(*) from compat.information_schema.tables "
+                     "where table_type='VIEW'").fetchone()[0] == 1, "fees_long view missing after copy"
+    src_counts = c.execute(r"select count(*), sum(row_count) from src._metadata where table_name not like '\_%' escape '\'").fetchone()
+    dst_counts = c.execute(r"select count(*), sum(row_count) from compat._metadata where table_name not like '\_%' escape '\'").fetchone()
+    assert src_counts == dst_counts, (src_counts, dst_counts)
+    assert (c.execute("select count(*) from src.fees_long").fetchone()
+            == c.execute("select count(*) from compat.fees_long").fetchone())
+    for t in ["_source_rows", "sources", "member_aliases", "source_members", "releases"]:
+        assert (c.execute(f"select count(*) from src.{t}").fetchone()
+                == c.execute(f"select count(*) from compat.{t}").fetchone()), t
+    c.close()
+    os.replace(tmp, db)
+    print("COMPAT COMPLETE: storage v1.0.0,", db.stat().st_size, "bytes", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["download", "grid", "text", "review", "finalize", "reconcile", "all"])
+    ap.add_argument("stage", choices=["download", "grid", "text", "review", "finalize", "reconcile", "compat", "all"])
     ap.add_argument("--workdir", type=Path, default=Path("/home/inason/datapond-scratch/run-20261221-fable/dme-fees"))
     args = ap.parse_args()
-    stages = (["download", "grid", "text", "review", "reconcile", "finalize"]
+    stages = (["download", "grid", "text", "review", "reconcile", "finalize", "compat"]
               if args.stage == "all" else [args.stage])
     for s in stages:
         print(f"=== STAGE {s} ===", flush=True)
         {"download": stage_download, "grid": stage_grid, "text": stage_text,
-         "review": stage_review, "finalize": stage_finalize, "reconcile": stage_reconcile}[s](args.workdir)
+         "review": stage_review, "finalize": stage_finalize, "reconcile": stage_reconcile,
+         "compat": stage_compat}[s](args.workdir)
 
 
 if __name__ == "__main__":

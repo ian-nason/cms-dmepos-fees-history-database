@@ -1,10 +1,10 @@
 {
   "attach_file": "cms_dmepos_fees_history.duckdb",
   "build": {
-    "built_at": "2026-12-21T05:18:04Z",
-    "command": "python build_database.py download && grid && text && review && reconcile && finalize (workdir /home/inason/datapond-scratch/run-20261221-fable/dme-fees)",
+    "built_at": "2026-12-21T19:57:17Z",
+    "command": "python build_database.py download && grid && text && review && reconcile && finalize && compat (STORAGE_VERSION v1.0.0 re-serialization for released duckdb-1.5.x clients; workdir /home/inason/datapond-scratch/run-20261221-fable/dme-fees)",
     "environment": "python 3.12.3, duckdb 2.0.1, Linux x86_64",
-    "git_commit": null
+    "git_commit": "0ecb0049db932b8b97bdfc29c80d902de51809e2"
   },
   "coverage": {
     "data_date_range": "Listed editions 1998-2025 (grid); long-record files through 2026"
@@ -13,10 +13,10 @@
   "dictionary_file": "DICTIONARY.md",
   "files": [
     {
-      "bytes": 666906624,
+      "bytes": 694169600,
       "name": "cms_dmepos_fees_history.duckdb",
       "role": "database",
-      "sha256": "74a20d391ea9a242c9615777a410b1f7a4f03c0b184996edb048328124394d76"
+      "sha256": "22142dc1aba983f1c9b33a1de0bc8b407694007029b945ee3de94e5b86daa19d"
     },
     {
       "bytes": 832982,
@@ -30,8 +30,8 @@
   "publication": {
     "command": "/home/inason/datapond-maintenance/cms-dmepos-fees-history/.venv/lib/python3.12/site-packages/datapond_build/publish.py --db /home/inason/datapond-scratch/run-20261221-fable/dme-fees/db/cms_dmepos_fees_history.duckdb --card card.yaml --changelog CHANGELOG.md --dictionary DICTIONARY.md --dataset-id cms-dmepos-fees-history --source-manifest evidence/source-manifest.json --build-receipt evidence/build-receipt.json --data-date-range Listed editions 1998-2025 (grid); long-record files through 2026 --manifest-out evidence/release-manifest.json",
     "environment": "python 3.12.3, duckdb 2.0.1, Linux x86_64",
-    "git_commit": "4d3a6ffd28ae692797b1b4ea1a587a3efabeaf93",
-    "published_at": "2026-12-21T05:20:32Z"
+    "git_commit": "0ecb0049db932b8b97bdfc29c80d902de51809e2",
+    "published_at": "2026-12-21T19:57:26Z"
   },
   "rights": {
     "license": "other",
@@ -443,10 +443,10 @@
   },
   "sources": {
     "build_metadata": {
-      "built_at": "2026-12-21T05:18:04Z",
-      "command": "python build_database.py download && grid && text && review && reconcile && finalize (workdir /home/inason/datapond-scratch/run-20261221-fable/dme-fees)",
+      "built_at": "2026-12-21T19:57:17Z",
+      "command": "python build_database.py download && grid && text && review && reconcile && finalize && compat (STORAGE_VERSION v1.0.0 re-serialization for released duckdb-1.5.x clients; workdir /home/inason/datapond-scratch/run-20261221-fable/dme-fees)",
       "environment": "python 3.12.3, duckdb 2.0.1, Linux x86_64",
-      "git_commit": null
+      "git_commit": "0ecb0049db932b8b97bdfc29c80d902de51809e2"
     },
     "coverage": {
       "grid": {
@@ -1748,20 +1748,20 @@
     }
   },
   "verified": {
-    "data_revision": "34767ad68802aa4d11d46007b33db7d7775f7bb8",
+    "data_revision": "a003d07bad5fe94745d5ec9834e612a20c231f36",
     "methods": {
       "DICTIONARY.md": "git-blob-sha1",
       "README.md": "git-blob-sha1",
       "cms_dmepos_fees_history.duckdb": "lfs-sha256",
       "release-manifest.json": "git-blob-sha1"
     },
-    "revision": "954af59cf4918388cfadac98b581ee6858a74c97",
+    "revision": "8ac0767ab7e47b517d1a85e803f4896aa25f12f7",
     "urls": {
-      "DICTIONARY.md": "https://huggingface.co/datasets/Nason/cms-dmepos-fees-history-database/resolve/954af59cf4918388cfadac98b581ee6858a74c97/DICTIONARY.md",
-      "README.md": "https://huggingface.co/datasets/Nason/cms-dmepos-fees-history-database/resolve/954af59cf4918388cfadac98b581ee6858a74c97/README.md",
-      "cms_dmepos_fees_history.duckdb": "https://huggingface.co/datasets/Nason/cms-dmepos-fees-history-database/resolve/954af59cf4918388cfadac98b581ee6858a74c97/cms_dmepos_fees_history.duckdb",
-      "release-manifest.json": "https://huggingface.co/datasets/Nason/cms-dmepos-fees-history-database/resolve/954af59cf4918388cfadac98b581ee6858a74c97/release-manifest.json"
+      "DICTIONARY.md": "https://huggingface.co/datasets/Nason/cms-dmepos-fees-history-database/resolve/8ac0767ab7e47b517d1a85e803f4896aa25f12f7/DICTIONARY.md",
+      "README.md": "https://huggingface.co/datasets/Nason/cms-dmepos-fees-history-database/resolve/8ac0767ab7e47b517d1a85e803f4896aa25f12f7/README.md",
+      "cms_dmepos_fees_history.duckdb": "https://huggingface.co/datasets/Nason/cms-dmepos-fees-history-database/resolve/8ac0767ab7e47b517d1a85e803f4896aa25f12f7/cms_dmepos_fees_history.duckdb",
+      "release-manifest.json": "https://huggingface.co/datasets/Nason/cms-dmepos-fees-history-database/resolve/8ac0767ab7e47b517d1a85e803f4896aa25f12f7/release-manifest.json"
     },
-    "verified_at": "2026-12-21T05:21:21Z"
+    "verified_at": "2026-12-21T19:58:17Z"
   }
 }
