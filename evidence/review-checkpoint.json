@@ -1,0 +1,16 @@
+{
+  "members": 1210,
+  "dispositions": {
+    "covered_by_cms_dmepos_fees_2026": 50,
+    "txt_variant_not_ingested": 150,
+    "long_record_table": 96,
+    "grid_table": 294,
+    "retained_alternative_format_or_document": 546,
+    "verified_tsv_grid_alternative": 54,
+    "document_or_notes": 5,
+    "workbook_format_alias": 4,
+    "byte_identical_long_record_alias": 7,
+    "byte_identical_grid_alias": 4
+  },
+  "finished_utc": "2026-12-21T05:14:50.689535+00:00"
+}

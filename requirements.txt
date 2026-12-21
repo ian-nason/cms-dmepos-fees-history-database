@@ -1,0 +1,10 @@
+duckdb>=1.5
+requests>=2.31
+fsspec>=2024.1
+openpyxl>=3.1
+xlrd>=2.0
+libarchive-c>=5
+inflate64>=1
+pyyaml>=6
+pytest>=8
+datapond-build @ git+https://github.com/datapond-db/datapond-build@v0.1.6

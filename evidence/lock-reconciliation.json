@@ -1,0 +1,286 @@
+{
+  "checked_utc": "2026-12-21T05:15:18.095893+00:00",
+  "grid": {
+    "lock_tables": 294,
+    "built_tables": 294,
+    "lock_rows": 1408459,
+    "built_rows": 1408459,
+    "missing_vs_lock": [],
+    "extra_vs_lock": [],
+    "mismatched": [],
+    "member_sha_mismatches": []
+  },
+  "text": {
+    "lock_tables": 63,
+    "lock_rows": 7735668,
+    "lock_aliases": 6,
+    "built_tables": 96,
+    "built_rows": 12713617,
+    "built_aliases": 7,
+    "missing_vs_lock": [],
+    "mismatched_vs_lock": [],
+    "new_tables_from_recorded_backlog": [
+      {
+        "table": "text_088235f3f468_4fe90624ad",
+        "edition": "d05_Jan_d.zip",
+        "member": "d05_jan.txt",
+        "rows": 131864
+      },
+      {
+        "table": "text_08d40db6cb52_0b807cf238",
+        "edition": "D06_JAN_D.zip",
+        "member": "d06_jan.txt",
+        "rows": 137535
+      },
+      {
+        "table": "text_1076976ba37a_1c29436e5d",
+        "edition": "DME14_A",
+        "member": "DME2014 Jan_v3.txt",
+        "rows": 159212
+      },
+      {
+        "table": "text_160b932d44e4_27c60e343d",
+        "edition": "D09_JanR.zip",
+        "member": "d09_jan.txt",
+        "rows": 158894
+      },
+      {
+        "table": "text_19dd94001e3f_120b3a220c",
+        "edition": "d06_jan_r.zip",
+        "member": "D06_JAN.txt",
+        "rows": 136051
+      },
+      {
+        "table": "text_1a864c2ca749_4fe90624ad",
+        "edition": "d05_Jan_b3.zip",
+        "member": "d05_jan.txt",
+        "rows": 127571
+      },
+      {
+        "table": "text_1bd840662d9b_326e892404",
+        "edition": "D06_JAN_C2.zip",
+        "member": "d06_jan2.txt",
+        "rows": 137323
+      },
+      {
+        "table": "text_24de1983d604_18fe5951f5",
+        "edition": "DME17-B",
+        "member": "DMEPOS_PUBLIC_PC2_V0223_V2.txt",
+        "rows": 154018
+      },
+      {
+        "table": "text_2859f2212b83_9b601b7200",
+        "edition": "DME15-C",
+        "member": "DME2015_July.txt",
+        "rows": 152163
+      },
+      {
+        "table": "text_28fa18c3615a_650427bf64",
+        "edition": "DME17-A",
+        "member": "DME2017_JAN_12222016.txt",
+        "rows": 170342
+      },
+      {
+        "table": "text_2ff89caac3c0_5cd1c1e74b",
+        "edition": "DME14_B",
+        "member": "DME2014 APR_V4.txt",
+        "rows": 152110
+      },
+      {
+        "table": "text_3d1319ba892f_a1648df14d",
+        "edition": "D07_JAN_R.zip",
+        "member": "d07_jan.txt",
+        "rows": 140132
+      },
+      {
+        "table": "text_48d9338b9d30_6e11f43c72",
+        "edition": "D08_Jan_C.zip",
+        "member": "d08_jan.txt",
+        "rows": 139526
+      },
+      {
+        "table": "text_55e0cfbc4c53_6bf8d0d782",
+        "edition": "DME16-A",
+        "member": "DME2016_JAN_V1208.txt",
+        "rows": 153064
+      },
+      {
+        "table": "text_56cef7d76ce6_0b807cf238",
+        "edition": "D06_JAN_F.zip",
+        "member": "d06_jan.txt",
+        "rows": 140768
+      },
+      {
+        "table": "text_5f961197a35a_0b807cf238",
+        "edition": "D06_JAN_B.zip",
+        "member": "d06_jan.txt",
+        "rows": 136263
+      },
+      {
+        "table": "text_734922e75828_cc002a7696",
+        "edition": "DME19-A",
+        "member": "DMEPOS_JAN.txt",
+        "rows": 342168
+      },
+      {
+        "table": "text_799c8cd5178c_4fe90624ad",
+        "edition": "d05_Jan_c.zip",
+        "member": "d05_jan.txt",
+        "rows": 130592
+      },
+      {
+        "table": "text_7f653eb16127_464cfa818d",
+        "edition": "DME15-A",
+        "member": "DME2015_JAN_V1125.txt",
+        "rows": 152269
+      },
+      {
+        "table": "text_8c03fb1d5113_0b807cf238",
+        "edition": "D06_JAN_H.zip",
+        "member": "d06_jan.txt",
+        "rows": 140768
+      },
+      {
+        "table": "text_8d31be8a219b_06edd12f7b",
+        "edition": "2010 DME Fee Schedule  V2",
+        "member": "DME JULY 2010 PUF JUNE 18 2010.txt",
+        "rows": 158470
+      },
+      {
+        "table": "text_94d4aae4d8d8_0b807cf238",
+        "edition": "d06_jan.zip",
+        "member": "d06_jan.txt",
+        "rows": 136104
+      },
+      {
+        "table": "text_9b49d80dc39c_27c60e343d",
+        "edition": "D09_Jan_C",
+        "member": "d09_jan.txt",
+        "rows": 158894
+      },
+      {
+        "table": "text_ad1fcd32c339_4fe90624ad",
+        "edition": "d05_Jan_r.zip",
+        "member": "d05_jan.txt",
+        "rows": 127412
+      },
+      {
+        "table": "text_b35c4548fa31_0b807cf238",
+        "edition": "D06_JAN_I.zip",
+        "member": "d06_jan.txt",
+        "rows": 140768
+      },
+      {
+        "table": "text_b4f545b71935_4fe90624ad",
+        "edition": "d05_Jand.zip",
+        "member": "d05_jan.txt",
+        "rows": 126776
+      },
+      {
+        "table": "text_b7c8c3ee8ed7_a1648df14d",
+        "edition": "D07_Jan_C",
+        "member": "d07_jan.txt",
+        "rows": 140026
+      },
+      {
+        "table": "text_e00246a62997_4fe90624ad",
+        "edition": "d05_Jan_b.zip",
+        "member": "d05_jan.txt",
+        "rows": 127359
+      },
+      {
+        "table": "text_e69da070eef8_9845a441e4",
+        "edition": "DME17-C",
+        "member": "DME2017_JUL_V0620.txt",
+        "rows": 154230
+      },
+      {
+        "table": "text_e9d00c7f3d2f_0208f2ae94",
+        "edition": "DME16-C",
+        "member": "DMEP2 PUBLIC_2016_CURES RERUN_V0426.txt",
+        "rows": 168752
+      },
+      {
+        "table": "text_f8a7281cd5b1_ddc2007c7f",
+        "edition": "DME14_C",
+        "member": "DME2014 OCT.txt",
+        "rows": 152216
+      },
+      {
+        "table": "text_f9d2f243cd11_048fae9eee",
+        "edition": "DME17-D",
+        "member": "DMEPOS_OCT.txt",
+        "rows": 154177
+      },
+      {
+        "table": "text_fed89903f9a7_a1648df14d",
+        "edition": "D07_JAN.zip",
+        "member": "d07_jan.txt",
+        "rows": 140132
+      }
+    ],
+    "prior_alias_pairs_reproduced": [
+      [
+        "09e0806a0690fbc8303563d798ee0d5a1659f780af6d5239689d2f7bbe4f272b",
+        "text_15d874fd6d60_7cff4078ae"
+      ],
+      [
+        "3318b9b57f58b5f250802d91cb7825a0351d8e4349ca756f63c8a0cea0f3eaf6",
+        "text_39e01a877a05_0095dc972d"
+      ],
+      [
+        "36b09f04f8952951ef6466704aab3a275cc1d2165772ada7a40e592fa541b0fc",
+        "text_dbce01b2ed30_7bfe31e0d4"
+      ],
+      [
+        "5d45432ec25f4d7657b2ba1ab5cf158c47e30c3ac8612dc26cd17bdb313f8993",
+        "text_cba11b35dcd0_aaf8d90df0"
+      ],
+      [
+        "9deb2aad17b03cb02ecfb6fe48de881ec445e08b05a069c32d47882436027458",
+        "text_4df6d28cae26_33fed5111d"
+      ],
+      [
+        "ccbb47c37da251154e91a85b4a0d7a8065fa6a43febc19371d7f21172ce0bb25",
+        "text_ce0b1aa9c713_c0056afdae"
+      ]
+    ],
+    "prior_alias_pairs_changed": [],
+    "new_alias_pairs": [
+      [
+        "483001e279c2318cbc762195ddf17a105b3eedea8c445dd6af1153e19d8b158d",
+        "text_8d31be8a219b_06edd12f7b"
+      ]
+    ]
+  },
+  "deltas": {
+    "historical_markers": {
+      "grid_tables": 294,
+      "grid_rows": 1408459,
+      "long_files": 63,
+      "long_rows": 7735668,
+      "pending_long_files": 42,
+      "txt_format_review": 202,
+      "byte_identical_aliases": 6
+    },
+    "built_now": {
+      "grid_tables": 294,
+      "grid_rows": 1408459,
+      "long_tables": 96,
+      "long_rows": 12713617,
+      "long_aliases": 7,
+      "member_census": {
+        "txt_variant_not_ingested": 150,
+        "long_record_table": 96,
+        "retained_alternative_format_or_document": 546,
+        "verified_tsv_grid_alternative": 54,
+        "workbook_format_alias": 4,
+        "byte_identical_long_record_alias": 7,
+        "covered_by_cms_dmepos_fees_2026": 50,
+        "grid_table": 294,
+        "document_or_notes": 5,
+        "byte_identical_grid_alias": 4
+      }
+    }
+  }
+}

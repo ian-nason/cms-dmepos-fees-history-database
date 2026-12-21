@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/inason/datapond-maintenance/cms-dmepos-fees-history/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/inason/datapond-maintenance/cms-dmepos-fees-history
+configfile: pyproject.toml
+plugins: huggingface_hub-2.8.0, anyio-4.16.0
+collecting ... collected 12 items
+
+tests/test_product.py::test_grid_matches_pinned_lock_exactly PASSED      [  8%]
+tests/test_product.py::test_text_lock_tables_reproduced_and_backlog_finished PASSED [ 16%]
+tests/test_product.py::test_row_counts_match_metadata PASSED             [ 25%]
+tests/test_product.py::test_fees_long_view_unions_all_long_tables PASSED [ 33%]
+tests/test_product.py::test_long_record_byte_roundtrip_spot PASSED       [ 41%]
+tests/test_product.py::test_truncated_source_records_isolated_to_new_backlog_files PASSED [ 50%]
+tests/test_product.py::test_grid_source_rows_reconstruct_member PASSED   [ 58%]
+tests/test_product.py::test_sources_all_pinned PASSED                    [ 66%]
+tests/test_product.py::test_member_census_complete_and_dispositioned PASSED [ 75%]
+tests/test_product.py::test_aliases_never_double_counted PASSED          [ 83%]
+tests/test_product.py::test_no_2026_grid_and_no_2027_anything PASSED     [ 91%]
+tests/test_product.py::test_txt_review_finished PASSED                   [100%]
+
+============================== 12 passed in 0.86s ==============================

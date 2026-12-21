@@ -1,0 +1,77 @@
+repo: Nason/cms-dmepos-fees-history-database
+file: cms_dmepos_fees_history.duckdb
+pretty_name: CMS DMEPOS Historical Fee Schedules (grid products 1998-2025 + long records)
+license: other
+license_name: us-government-works-cms-notices
+license_link: https://www.usa.gov/government-works
+tags: [cms, medicare, dmepos, fee-schedule, hcpcs, durable-medical-equipment, prosthetics, orthotics, supplies, pen, public-data, duckdb]
+size_category: 10M<n<100M
+alias: db
+intro: |
+  The bounded historical CMS DMEPOS fee-schedule product, rebuilt from the
+  pinned 2026-11-29 official source inventory (107 CMS edition pages / 125
+  downloads, every archive verified by SHA-256 against the pre-cleanup source
+  locks). Two complementary components in one database:
+
+  * **Grid fee products** (`fees_*` tables): every selected CSV/tab-delimited
+    fee product - plus one legacy BIFF grid mislabeled as CSV and four verified
+    XLSX format aliases - from the 121 inventoried pre-2026 downloads, covering
+    listed editions **1998-2025**. Original CMS cells, suppression, blank
+    values and text precision are preserved verbatim; every source row
+    (headers, preambles, notes, blanks included) is reconstructible from
+    `_source_rows`.
+  * **Long-record fee files** (`text_*` tables and the `fees_long` view):
+    every supported tilde-delimited DMEPOS/PEN long-record TXT file in the
+    inventory (CMS 16/17-field DMEPOS and 9-field PEN layouts), including the
+    42 files the original staging run could not fit on disk. These carry
+    base-year, status, region, rural and pricing-change fields absent from the
+    grids. Each table reproduces the exact uncompressed source bytes
+    (delimiters, padding, line endings, terminal DOS EOF marker) by SHA-256
+    round-trip.
+
+  Accounting tables make coverage explicit: `sources` (one row per pinned
+  download), `member_aliases` (byte-identical files published under more than
+  one CMS download, and workbook representations of selected CSVs - never
+  double-counted), `source_members` (a complete member census of all 125
+  archives with a disposition for every file, finishing the recorded 202-entry
+  TXT format review), and `releases` (explicit year/quarter keys where the
+  edition title pins them).
+
+  **Current fee schedules are separate live datasets**: 2026 grid products are
+  in [cms-dmepos-fees-2026](https://huggingface.co/datasets/Nason/cms-dmepos-fees-2026-database)
+  and 2027 in [cms-dmepos-fees-2027](https://huggingface.co/datasets/Nason/cms-dmepos-fees-2027-database).
+  This historical product overlaps neither; the 2026 long-record TXT files are
+  included here only because no grid product carries their fields.
+quick_start_sql: |
+  -- One HCPCS code across every long-record era (normalized view, raw CMS strings)
+  SELECT year, source_edition, trim(state) AS state, modifier,
+         updated_fee_schedule_amount, rural_indicator
+  FROM db.fees_long
+  WHERE hcpcs = 'E0601' AND trim(state) = 'TX'   -- state keeps original CMS padding
+  ORDER BY year, source_edition LIMIT 20;
+footer: |
+  These are fee schedules, not patient claims or observed utilization or
+  spending. Rates are published amounts in US dollars kept as original CMS
+  strings; nothing is cast, rounded, rescaled or recalculated. Grid and
+  long-record formats overlap by design, revisions overlap their base
+  editions, and geographic/modifier variants are not additive - never sum
+  across tables, revisions or formats. Fee-schedule inclusion does not
+  establish Medicare coverage. `original_base_year_fee` has era-dependent
+  meaning (for some 2016+ rural records it carries a rural amount); read it
+  with the rural indicator and the official layout. A blank cell is a blank
+  source cell.
+
+  Coverage is defined by the recovered source inventory, not by calendar
+  completeness: no missing quarter is inferred to be unavailable merely
+  because it is unlisted. Alternative-format members that were not ingested
+  (workbooks, fixed-width variants, documents) are enumerated with reasons in
+  `source_members`; byte-identical duplicates are in `member_aliases` and are
+  never counted as coverage.
+
+  License: U.S. government work; CMS government-work attribution and
+  third-party code-description notices (e.g. HCPCS short descriptions) are
+  retained; no blanket CC0 claim is made. Source: Centers for Medicare &
+  Medicaid Services, DMEPOS Fee Schedule
+  (https://www.cms.gov/medicare/payment/fee-schedules/dmepos-fee-schedule).
+  Build pipeline, pinned source locks, QA gates and documentation:
+  https://github.com/ian-nason/cms-dmepos-fees-history-database

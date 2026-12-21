@@ -1,0 +1,26 @@
+{
+ "dataset": "cms-dmepos-fees-2026",
+ "files": [
+  {
+   "path": "sources/a646dff868c0.zip",
+   "sha256": "0c833db83f78e39a81aa0e2072b6e5f76e898045897033f2249c3d8f854e2349",
+   "bytes": 5136538
+  },
+  {
+   "path": "sources/b866d4cd6cb8.zip",
+   "sha256": "24fcdd90166e75b6dc1301407ffd9485dcda040d609ea1f262e60384ffd4cfa7",
+   "bytes": 5105146
+  },
+  {
+   "path": "sources/057b00beb8bd.zip",
+   "sha256": "78bcc2956f2e00f70fb4016bd44be470fb34ac1cc65b7321aa25e8dadb8be478",
+   "bytes": 5085402
+  },
+  {
+   "path": "sources/257a6a8b5aa5.zip",
+   "sha256": "6b39ba518cb8c1e7f9623a71352e577354fa4f6d04f09775e827233e6a350e47",
+   "bytes": 4586361
+  }
+ ],
+ "tables_note": "archive sha256 identities only; full 2026 lock remains with the live cms-dmepos-fees-2026 product"
+}
