@@ -72,6 +72,6 @@ footer: |
   third-party code-description notices (e.g. HCPCS short descriptions) are
   retained; no blanket CC0 claim is made. Source: Centers for Medicare &
   Medicaid Services, DMEPOS Fee Schedule
-  (https://www.cms.gov/medicare/payment/fee-schedules/dmepos-fee-schedule).
+  (https://www.cms.gov/medicare/payment/fee-schedules/dmepos/dmepos-fee-schedule).
   Build pipeline, pinned source locks, QA gates and documentation:
   https://github.com/ian-nason/cms-dmepos-fees-history-database

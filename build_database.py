@@ -38,7 +38,7 @@ ROOT = Path(__file__).resolve().parent
 LOCKS = ROOT / "locks"
 RESERVE = 5 * 1024**3
 DB_NAME = "cms_dmepos_fees_history.duckdb"
-INDEX_URL = "https://www.cms.gov/medicare/payment/fee-schedules/dmepos-fee-schedule"
+INDEX_URL = "https://www.cms.gov/medicare/payment/fee-schedules/dmepos/dmepos-fee-schedule"
 TEXT_BATCH = 32768  # deviation from the preserved script's 4096: same strict path, fewer round trips
 
 schema16 = ["year","hcpcs","modifier","second_modifier","jurisdiction","category","status","region","state",

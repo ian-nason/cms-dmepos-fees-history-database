@@ -1,0 +1,14 @@
+New current-year pages only: these belong to the live per-year fee products, not to this historical product.
+{
+  "index": "https://www.cms.gov/medicare/payment/fee-schedules/dmepos/dmepos-fee-schedule",
+  "pinned_pages": 107,
+  "live_edition_links": 108,
+  "new_links": [
+    "https://www.cms.gov/medicare/payment/fee-schedules/dmepos/dmepos-fee-schedule/dme27"
+  ],
+  "new_current_year_links": [
+    "https://www.cms.gov/medicare/payment/fee-schedules/dmepos/dmepos-fee-schedule/dme27"
+  ],
+  "new_possibly_historical_links": [],
+  "pinned_sample_drift": []
+}
